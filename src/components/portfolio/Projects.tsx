@@ -9,6 +9,13 @@ export default function PortfolioProjects() {
   const [activeProject, setActiveProject] = useState<number | null>(null);
   const projects = [
     {
+      title: "APEQ (In Progress)",
+      description:
+        "4th-year Mechatronics Engineering capstone project currently in progress. Developing a retrofittable Bluetooth valve stem cap that monitors tire pressure and autonomously bleeds tires to a target pressure via a mobile app.",
+      github: "https://github.com/APEQ-Development",
+      image: "/assets/portfolio/APEQ.png",
+    },
+    {
       title: "Docs Dynamic Chatbot",
       description:
         "First place Solace hackathon project. Developed a dynamic chatbot custom-trained on the user's current page. Leveraged Anthropic's Claude-3-Sonnet LLM to generate quick responses.",
