@@ -23,8 +23,8 @@ export default function PortfolioDesignTeam() {
 
   return (
     <section className="container-custom section-spacing">
-      <AnimatedTile className="tile-dark-yellow">
-        <h2 className="mb-8 border-b-4 border-ob-6 inline-block">
+      <AnimatedTile className="tile-light-orange">
+        <h2 className="mb-8 border-b-4 border-ob-4 inline-block">
           Design Team Experience
         </h2>
         <div className="space-y-6">

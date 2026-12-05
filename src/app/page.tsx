@@ -24,9 +24,9 @@ export default function Home() {
         <div className="flex-1">
           <h1 className="mb-6">Hey—I&apos;m Dylan.</h1>
           <p className="mb-4 text-lg leading-relaxed">
-            Welcome to my personal website. I&apos;m a Mechatronics Engineering
-            student at the University of Waterloo, passionate about software
-            development, robotics, photography, and travel.
+            Welcome to my personal website. I&apos;m a 4th Year Mechatronics
+            Engineering student at the University of Waterloo, passionate about
+            software development, robotics, photography, and travel.
           </p>
           <p className="text-lg leading-relaxed">
             Explore my work, thoughts, and creative projects below.

@@ -9,8 +9,8 @@ export default function PortfolioPage() {
     <div>
       <PortfolioAbout />
       <PortfolioExperience />
-      <PortfolioDesignTeam />
       <PortfolioProjects />
+      <PortfolioDesignTeam />
       <PortfolioSkills />
     </div>
   );

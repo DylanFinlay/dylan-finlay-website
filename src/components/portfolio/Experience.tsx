@@ -13,11 +13,19 @@ export default function PortfolioExperience() {
   };
   const professionalExperience = [
     {
+      title: "Software Developer (Part-Time)",
+      company: "Solace",
+      period: "Nov 2026 - Present",
+      description:
+        "Continuing part-time on Solace's Micro-Integrations team, focusing on performance test automation for Cloud Micro-Integrations and expanding Datadog metrics and test storage to support AI-driven result summaries.",
+      logo: "/assets/portfolio/Solace-Logo.png",
+    },
+    {
       title: "Software Developer Intern",
       company: "Solace",
       period: "May 2026 - Aug 2026",
       description:
-        "Excited to be working on Solace's Micro-Integrations team again this Summer!",
+        "Returned to Solace's Micro-Integrations team, where I completed end-to-end testing and releases for several target integrations. I also built automated failover testing tooling, streamlined local self-managed runs with Python CLI tooling, and enhanced cloud test workflows in GitHub Actions.",
       logo: "/assets/portfolio/Solace-Logo.png",
     },
     {
