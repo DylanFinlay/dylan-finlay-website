@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../../public";
 @import "aos/dist/aos.css";
 
 /* ================================================================= */
@@ -288,6 +289,24 @@ a {
 
   &:hover {
     @apply shadow-lg/20;
+  }
+}
+
+.tile-sand-clickable {
+  color: var(--color-ob-1);
+  @apply bg-med-sand/70 rounded-xl p-6;
+  transition: all 0.2s;
+
+  p {
+    color: var(--color-slate-700);
+  }
+
+  &:hover {
+    @apply bg-med-sand/95 shadow-md -translate-y-0.5;
+
+    p {
+      color: var(--color-slate-900);
+    }
   }
 }
 

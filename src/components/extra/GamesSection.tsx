@@ -16,8 +16,8 @@ export default function GamesSection() {
   if (games.length === 0) return null;
 
   return (
-    <AnimatedTile className="tile-light-blue">
-      <h2 className="mb-6 border-b-4 border-rsf-orange inline-block">
+    <AnimatedTile className="tile-light-orange">
+      <h2 className="mb-6 border-b-4 border-ob-4 inline-block">
         Games &amp; Experiments
       </h2>
 
@@ -25,7 +25,7 @@ export default function GamesSection() {
         {games.map((game, index) => (
           <AnimatedTile
             key={game.slug}
-            className="tile-light-blue-clickable group"
+            className="tile-sand-clickable group"
             delay={index * 50}
             animation="fade-up"
           >

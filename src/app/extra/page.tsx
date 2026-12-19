@@ -39,13 +39,13 @@ export default async function ExtraPage() {
         <BibleVerseWidget />
       </div>
 
-      {/* Favourites — the warm peak (sun) */}
+      {/* Games & Experiments — the warm peak (sun) */}
       <div className="mb-5">
-        <FavouritesSection />
+        <GamesSection />
       </div>
 
-      {/* Games — cool water bookend */}
-      <GamesSection />
+      {/* Favourites — cool water bookend */}
+      <FavouritesSection />
     </section>
   );
 }

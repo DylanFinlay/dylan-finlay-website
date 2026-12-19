@@ -19,21 +19,21 @@ import { useState } from "react";
  */
 export default function FavouritesSection() {
   return (
-    <AnimatedTile className="tile-light-orange">
-      <h2 className="mb-6 border-b-4 border-ob-4 inline-block">
+    <AnimatedTile className="tile-light-blue">
+      <h2 className="mb-6 border-b-4 border-rsf-orange inline-block">
         Favourites
       </h2>
 
       {/* Albums */}
       <div className="mb-8">
-        <h3 className="flex items-center gap-2 text-lg font-semibold mb-4 text-ob-2">
+        <h3 className="flex items-center gap-2 text-lg font-semibold mb-4 text-ob-1">
           <Music size={18} /> Albums
         </h3>
-        <div className="grid gap-4 grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {ALBUMS.map((album, index) => (
             <AnimatedTile
               key={album.title}
-              className="tile-sand group overflow-hidden cursor-pointer relative p-0"
+              className="tile-light-blue-clickable group overflow-hidden cursor-pointer relative p-0"
               delay={index * 50}
               animation="fade-up"
             >
@@ -65,14 +65,14 @@ export default function FavouritesSection() {
 
       {/* Videos */}
       <div>
-        <h3 className="flex items-center gap-2 text-lg font-semibold mb-4 text-ob-2">
+        <h3 className="flex items-center gap-2 text-lg font-semibold mb-4 text-ob-1">
           <Video size={18} /> Videos
         </h3>
         <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {VIDEOS.map((video, index) => (
             <AnimatedTile
               key={video.title}
-              className="tile-sand group overflow-hidden cursor-pointer relative p-0"
+              className="tile-light-blue-clickable group overflow-hidden cursor-pointer relative p-0"
               delay={index * 50}
               animation="fade-up"
             >

@@ -48,10 +48,10 @@ export const ALBUMS: AlbumFav[] = [
     url: "https://open.spotify.com/search/K.I.D.S.%20Mac%20Miller",
   },
   {
-    title: "Surf's Up (Music From the Motion Picture)",
-    artist: "Various Artists",
-    cover: "/assets/extra/surfs-up.jpg",
-    url: "https://open.spotify.com/search/Surf%27s%20Up%20Music%20From%20the%20Motion%20Picture",
+    title: "Zach Bryan",
+    artist: "Zach Bryan",
+    cover: "/assets/extra/zach-bryan.jpg",
+    url: "https://open.spotify.com/search/Zach%20Bryan%20album",
   },
 ];
 

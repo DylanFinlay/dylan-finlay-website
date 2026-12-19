@@ -27,19 +27,19 @@ export interface ExtraGame {
 
 export const GAMES: ExtraGame[] = [
   {
-    slug: "dino-runner",
-    title: "Dino Runner",
-    description: "Jump over obstacles and see how far you can go!",
-    icon: "gamepad",
-    component: () => import("@/components/extra/games/DinoRunner"),
-  },
-  {
     slug: "europe-travel",
     title: "Europe & Morocco Travel Map",
     description:
       "Interactive map of my 4-month Stuttgart term: 35 destinations, 16 countries, weekend Eurail adventures, and a Morocco finale.",
     icon: "map",
     component: () => import("@/components/extra/games/EuropeTravelMap"),
+  },
+  {
+    slug: "dino-runner",
+    title: "Dino Runner",
+    description: "Jump over obstacles and see how far you can go!",
+    icon: "gamepad",
+    component: () => import("@/components/extra/games/DinoRunner"),
   },
 ];
 
