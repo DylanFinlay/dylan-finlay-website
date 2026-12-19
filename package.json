@@ -19,20 +19,24 @@
     "@tailwindcss/typography": "^0.5.19",
     "aos": "^2.3.4",
     "clsx": "^2.1.1",
+    "d3-geo": "^3.1.2",
     "framer-motion": "^12.23.24",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.552.0",
     "next": "^16.2.7",
     "next-mdx-remote": "^6.0.0",
     "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "react-dom": "19.2.0",
+    "topojson-client": "^3.1.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/aos": "^3.0.7",
+    "@types/d3-geo": "^3.1.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/topojson-client": "^3.1.5",
     "babel-plugin-react-compiler": "1.0.0",
     "baseline-browser-mapping": "^2.10.29",
     "chokidar": "^3.5.3",
@@ -40,7 +44,8 @@
     "eslint-config-next": "^16.2.7",
     "sharp": "^0.32.4",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "world-atlas": "^2.0.2"
   },
   "overrides": {
     "postcss": "^8.5.10"

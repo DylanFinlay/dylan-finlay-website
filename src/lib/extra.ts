@@ -13,10 +13,14 @@ import type { ComponentType } from "react";
  *   2. Add an entry below with `component: () => import(...)` as its default.
  * The dynamic route is already wired — no routing changes needed.
  */
+export type ExtraGameIcon = "gamepad" | "map";
+
 export interface ExtraGame {
   slug: string;
   title: string;
   description: string;
+  /** Icon rendered on the Extra hub card (defaults to "gamepad"). */
+  icon?: ExtraGameIcon;
   /** Optional dynamic import of the game component. */
   component?: () => Promise<{ default: ComponentType }>;
 }
@@ -26,7 +30,16 @@ export const GAMES: ExtraGame[] = [
     slug: "dino-runner",
     title: "Dino Runner",
     description: "Jump over obstacles and see how far you can go!",
+    icon: "gamepad",
     component: () => import("@/components/extra/games/DinoRunner"),
+  },
+  {
+    slug: "europe-travel",
+    title: "Europe & Morocco Travel Map",
+    description:
+      "Interactive map of my 4-month Stuttgart term: 35 destinations, 16 countries, weekend Eurail adventures, and a Morocco finale.",
+    icon: "map",
+    component: () => import("@/components/extra/games/EuropeTravelMap"),
   },
 ];
 

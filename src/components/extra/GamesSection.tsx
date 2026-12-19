@@ -1,6 +1,6 @@
 import AnimatedTile from "@/components/AnimatedTile";
 import { getExtraGames } from "@/lib/extra";
-import { ArrowRight, Gamepad2 } from "lucide-react";
+import { ArrowRight, Gamepad2, Map } from "lucide-react";
 import Link from "next/link";
 
 /**
@@ -31,7 +31,11 @@ export default function GamesSection() {
           >
             <Link href={`/extra/${game.slug}`} className="block">
               <div className="flex items-start gap-3 mb-2">
-                <Gamepad2 size={22} className="text-ob-2 mt-0.5 shrink-0" />
+                {game.icon === "map" ? (
+                  <Map size={22} className="text-ob-2 mt-0.5 shrink-0" />
+                ) : (
+                  <Gamepad2 size={22} className="text-ob-2 mt-0.5 shrink-0" />
+                )}
                 <h3 className="text-base font-semibold group-hover:text-blue-600 transition-colors">
                   {game.title}
                 </h3>

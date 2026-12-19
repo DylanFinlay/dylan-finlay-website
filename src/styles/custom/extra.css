@@ -51,3 +51,45 @@
     cursor: not-allowed;
   }
 }
+
+/* ================================================================= */
+/* EUROPE TRAVEL MAP ANIMATIONS                                      */
+/* ================================================================= */
+@keyframes route-dash-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.travel-route-animated {
+  animation: route-dash-flow 1.4s linear infinite;
+}
+
+@keyframes home-beacon-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  75% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.travel-home-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: home-beacon-pulse 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+.travel-pin-group:focus,
+.travel-pin-group:focus-visible {
+  outline: none;
+}
