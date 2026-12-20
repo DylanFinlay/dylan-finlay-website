@@ -650,11 +650,11 @@ export default function EuropeTravelMap() {
     selectedStop.photoAlbumTitle ?? selectedTrip?.photoAlbumTitle;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 w-full max-w-full overflow-x-clip">
       {/* Intro + Key Term Stats */}
       <div className="tile-sand">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl min-w-0">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-rsf-orange/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-rsf-orange mb-2">
               <Compass size={13} /> Jan – Apr 2026 · 4-Month Europe Term
             </div>
@@ -666,7 +666,7 @@ export default function EuropeTravelMap() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0 w-full lg:w-auto">
             <StatPill
               value={String(STOPS.length)}
               label="Destinations"
@@ -692,9 +692,9 @@ export default function EuropeTravelMap() {
       </div>
 
       {/* Main Workspace: Interactive Map (Left) + Explorer Panel (Right) */}
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(310px,1fr)] items-start">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(310px,1fr)] items-start">
         {/* LEFT COLUMN: Map Canvas + Controls + Replay Bar */}
-        <div className="space-y-3">
+        <div className="space-y-3 min-w-0">
           {/* Route Mode & Filter Toolbar */}
           <div className="rounded-xl bg-med-sand/85 border border-ob-7/60 p-3 flex flex-wrap items-center justify-between gap-2.5 shadow-xs">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -766,15 +766,15 @@ export default function EuropeTravelMap() {
           </div>
 
           {/* Interactive SVG Map Frame */}
-          <div className="relative rounded-2xl overflow-hidden border-2 border-ob-4/40 shadow-md bg-[#9edef2] select-none">
+          <div className="relative w-full rounded-2xl overflow-hidden border-2 border-ob-4/40 shadow-md bg-[#9edef2] select-none">
             {/* Floating Camera View Presets (Top Left) */}
-            <div className="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5 max-w-[75%]">
+            <div className="absolute top-2 left-2 sm:top-3 sm:left-3 z-10 flex flex-wrap gap-1 sm:gap-1.5 max-w-[calc(100%-3.5rem)]">
               {(Object.keys(CAMERA_PRESETS) as PresetId[]).map((pid) => (
                 <button
                   key={pid}
                   type="button"
                   onClick={() => applyPreset(pid)}
-                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md transition-all cursor-pointer shadow-xs ${
+                  className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold backdrop-blur-md transition-all cursor-pointer shadow-xs ${
                     activePreset === pid
                       ? "bg-ob-1 text-white"
                       : "bg-white/85 text-ob-1 hover:bg-white border border-ob-6/40"
@@ -786,7 +786,7 @@ export default function EuropeTravelMap() {
             </div>
 
             {/* Zoom Controls (Top Right) */}
-            <div className="absolute top-3 right-3 z-10 flex flex-col gap-1 bg-white/90 backdrop-blur-md rounded-xl p-1 shadow-sm border border-ob-6/40">
+            <div className="absolute top-2 right-2 sm:top-3 sm:right-3 z-10 flex flex-col gap-1 bg-white/90 backdrop-blur-md rounded-xl p-1 shadow-sm border border-ob-6/40">
               <button
                 type="button"
                 onClick={() => zoomBy(1.45)}
@@ -861,9 +861,9 @@ export default function EuropeTravelMap() {
             <svg
               ref={svgRef}
               viewBox={`0 0 ${MAP_W} ${MAP_H}`}
-              className={`w-full h-auto block aspect-[960/660] ${
-                isDragging ? "cursor-grabbing" : "cursor-grab"
-              }`}
+              className={`w-full max-w-full h-auto block aspect-[960/660] ${
+                camera.zoom > 1.05 ? "touch-none" : "touch-pan-y"
+              } ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
@@ -1369,8 +1369,8 @@ export default function EuropeTravelMap() {
           </div>
 
           {/* Journey Replay Scrubber Bar */}
-          <div className="rounded-xl bg-med-sand/85 border border-ob-7/60 px-4 py-3 shadow-xs">
-            <div className="flex flex-wrap items-center gap-3">
+          <div className="rounded-xl bg-med-sand/85 border border-ob-7/60 px-3 sm:px-4 py-3 shadow-xs">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
@@ -1408,7 +1408,7 @@ export default function EuropeTravelMap() {
                 </button>
               </div>
 
-              <div className="flex-1 min-w-[180px] flex items-center gap-3">
+              <div className="flex-1 min-w-[140px] flex items-center gap-2.5">
                 <input
                   type="range"
                   min={1}
@@ -1440,11 +1440,11 @@ export default function EuropeTravelMap() {
         </div>
 
         {/* RIGHT COLUMN: Spotlight Card + Interactive Stop/Trip/Bookends Explorer */}
-        <div className="space-y-4">
+        <div className="space-y-4 min-w-0">
           {/* Active Stop Spotlight Card */}
-          <div className="rounded-2xl bg-med-sand/90 border border-rsf-orange/35 p-5 shadow-sm">
+          <div className="rounded-2xl bg-med-sand/90 border border-rsf-orange/35 p-4 sm:p-5 shadow-sm">
             <div className="flex items-start justify-between gap-3 mb-2">
-              <div>
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-1.5 mb-1">
                   <span className="inline-flex items-center justify-center rounded-full bg-ob-1 text-white text-[11px] font-bold px-2 py-0.5 tabular-nums">
                     Stop #{selectedStop.order}
