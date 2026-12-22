@@ -1,14 +1,14 @@
 import AnimatedTile from "@/components/AnimatedTile";
 import { getExtraGames } from "@/lib/extra";
-import { ArrowRight, Gamepad2, Map } from "lucide-react";
+import { ArrowRight, BookOpen, Gamepad2, Map } from "lucide-react";
 import Link from "next/link";
 
 /**
- * Grid of game/experiment tiles that link to /extra/{slug}. Built on the
- * same clickable-card treatment as the homepage nav cards. New games are
- * surfaced just by adding an entry to the GAMES registry in lib/extra.ts.
+ * Grid of interactive pages, games, and writing links surfaced on /extra.
+ * Built on the same clickable-card treatment as the homepage nav cards.
+ * New items are surfaced by adding an entry to the GAMES registry in lib/extra.ts.
  *
- * No container/section wrapper — the Extra orchestrator owns layout/spacing.
+ * No container/section wrapper: the Extra orchestrator owns layout/spacing.
  */
 export default function GamesSection() {
   const games = getExtraGames();
@@ -16,9 +16,9 @@ export default function GamesSection() {
   if (games.length === 0) return null;
 
   return (
-    <AnimatedTile className="tile-light-orange">
-      <h2 className="mb-6 border-b-4 border-ob-4 inline-block">
-        Games &amp; Experiments
+    <AnimatedTile className="tile-light-blue">
+      <h2 className="mb-6 border-b-4 border-rsf-orange inline-block">
+        More to Explore
       </h2>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -29,10 +29,12 @@ export default function GamesSection() {
             delay={index * 50}
             animation="fade-up"
           >
-            <Link href={`/extra/${game.slug}`} className="block">
+            <Link href={game.href ?? `/extra/${game.slug}`} className="block">
               <div className="flex items-start gap-3 mb-2">
                 {game.icon === "map" ? (
                   <Map size={22} className="text-ob-2 mt-0.5 shrink-0" />
+                ) : game.icon === "book" ? (
+                  <BookOpen size={22} className="text-ob-2 mt-0.5 shrink-0" />
                 ) : (
                   <Gamepad2 size={22} className="text-ob-2 mt-0.5 shrink-0" />
                 )}

@@ -36,9 +36,9 @@ export default function BibleVerseWidget() {
   const verse = VERSES[index];
 
   return (
-    <AnimatedTile className="tile-light-blue h-full" animation="fade-right">
+    <AnimatedTile className="tile-light-orange h-full" animation="fade-right">
       <div className="flex items-center justify-between gap-4 mb-4">
-        <h2 className="text-xl md:text-2xl font-semibold border-b-4 border-rsf-orange inline-block pb-1">
+        <h2 className="text-xl md:text-2xl font-semibold border-b-4 border-ob-4 inline-block pb-1">
           Random Verse
         </h2>
         <button
@@ -63,7 +63,7 @@ export default function BibleVerseWidget() {
           </p>
           <footer className="mt-3 text-sm font-semibold text-ob-2">
             {verse.reference}{" "}
-            <span className="font-normal text-slate-600">
+            <span className="font-normal text-slate-800">
               ({verse.translation})
             </span>
           </footer>

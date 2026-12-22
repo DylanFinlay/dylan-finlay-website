@@ -10,7 +10,7 @@ import "../styles/globals.css";
 
 export const metadata: Metadata = {
   title: "Dylan Finlay",
-  description: "Personal site — portfolio, photos, blog, & projects.",
+  description: "Personal site: portfolio, photography, travel, and projects.",
 };
 
 export default function RootLayout({

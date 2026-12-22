@@ -42,7 +42,7 @@ export default function Footer() {
           </div>
         </AnimatedTile>
         <div className="mt-8 text-center text-sm">
-          © {new Date().getFullYear()} Dylan Finlay — A Personal Website
+          © {new Date().getFullYear()} Dylan Finlay · A Personal Website
         </div>
       </div>
     </footer>

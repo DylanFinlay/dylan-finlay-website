@@ -22,7 +22,7 @@ export default function Home() {
 
         {/* Hero Text */}
         <div className="flex-1">
-          <h1 className="mb-6">Hey—I&apos;m Dylan.</h1>
+          <h1 className="mb-6">Hey, I&apos;m Dylan.</h1>
           <p className="mb-4 text-lg leading-relaxed">
             Welcome to my personal website. I&apos;m a 4th Year Mechatronics
             Engineering student at the University of Waterloo, passionate about
@@ -65,14 +65,14 @@ export default function Home() {
           <p>Photo albums from my adventures and travels.</p>
         </Link>
 
-        <Link href="/blog" className="tile-light-blue-clickable group block">
-          <h2 className="mb-2 text-2xl group-hover:text-blue-600">Blog</h2>
-          <p>Thoughts on different stuff and other stuff.</p>
+        <Link href="/travel" className="tile-light-blue-clickable group block">
+          <h2 className="mb-2 text-2xl group-hover:text-blue-600">Travel</h2>
+          <p>Interactive world map of every country I&apos;ve visited.</p>
         </Link>
 
         <Link href="/extra" className="tile-light-blue-clickable group block">
           <h2 className="mb-2 text-2xl group-hover:text-blue-600">Extra</h2>
-          <p>Fun widgets, projects, facts, and random explorations.</p>
+          <p>Fun widgets, blog posts, games, and random explorations.</p>
         </Link>
       </div>
     </section>

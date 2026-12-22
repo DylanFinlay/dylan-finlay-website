@@ -11,19 +11,21 @@ type Props = {
 };
 
 export async function generateStaticParams() {
-  return getExtraGames().map((g) => ({ slug: g.slug }));
+  return getExtraGames()
+    .filter((g) => Boolean(g.component))
+    .map((g) => ({ slug: g.slug }));
 }
 
 export default async function GamePage({ params }: Props) {
   const { slug } = await params;
   const game = getExtraGame(slug);
 
-  if (!game) {
+  if (!game || !game.component) {
     notFound();
   }
 
   // Dynamically import and render the game component.
-  const { default: GameComponent } = await game.component!();
+  const { default: GameComponent } = await game.component();
 
   return (
     <section className="container-custom">

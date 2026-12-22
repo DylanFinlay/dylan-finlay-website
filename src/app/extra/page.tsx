@@ -13,11 +13,10 @@ import { getAllPhotos } from "@/lib/photography";
  * pure (just their tile + content).
  *
  * Colour flow is intentional, mirroring the Portfolio page's temperature
- * contrast (cool tile ↔ warm underline, and vice versa) so the sections
- * feel distinct as you scroll:
+ * contrast (cool tile with warm underline, and vice versa) so the sections
+ * alternate cleanly as you scroll:
  *
- *   blue → sand → sand → orange → blue
- *   water  beach   beach    sun    water
+ *   sand (Spotify) -> blue (More to Explore) -> orange (Random generators) -> blue (Favourites)
  *
  * Spotify leads in a hero row beside the header (mirroring the homepage's
  * text + visual composition) so "now playing" is the first thing seen.
@@ -27,24 +26,24 @@ export default async function ExtraPage() {
 
   return (
     <section className="container-custom">
-      {/* Hero row — header + now-playing, side by side on laptop */}
+      {/* Hero row: header + now-playing, side by side on laptop */}
       <div className="grid gap-5 md:grid-cols-[1fr_minmax(0,24rem)] items-start mb-5">
         <ExtraHeader />
         <SpotifyWidget />
       </div>
 
-      {/* Two interactive generators, paired symmetrically (warm sand) */}
+      {/* More to Explore: cool ocean blue */}
+      <div className="mb-5">
+        <GamesSection />
+      </div>
+
+      {/* Two interactive generators, paired symmetrically (warm sun orange) */}
       <div className="grid gap-5 md:grid-cols-2 mb-5">
         <RandomPhotoWidget photos={photos} />
         <BibleVerseWidget />
       </div>
 
-      {/* Games & Experiments — the warm peak (sun) */}
-      <div className="mb-5">
-        <GamesSection />
-      </div>
-
-      {/* Favourites — cool water bookend */}
+      {/* Favourites: cool water bookend */}
       <FavouritesSection />
     </section>
   );

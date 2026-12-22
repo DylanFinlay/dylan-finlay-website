@@ -20,8 +20,8 @@ export default function Navbar() {
             <Link href="/photography" className="nav-link">
               Photography
             </Link>
-            <Link href="/blog" className="nav-link">
-              Blog
+            <Link href="/travel" className="nav-link">
+              Travel
             </Link>
             <Link href="/extra" className="nav-link">
               Extra

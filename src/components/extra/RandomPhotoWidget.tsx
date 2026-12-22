@@ -43,9 +43,9 @@ export default function RandomPhotoWidget({ photos }: Props) {
   const photo = useMemo(() => photos[index], [photos, index]);
 
   return (
-    <AnimatedTile className="tile-light-blue" animation="fade-left">
+    <AnimatedTile className="tile-light-orange" animation="fade-left">
       <div className="flex items-center justify-between gap-4 mb-4">
-        <h2 className="text-xl md:text-2xl font-semibold border-b-4 border-rsf-orange inline-block pb-1">
+        <h2 className="text-xl md:text-2xl font-semibold border-b-4 border-ob-4 inline-block pb-1">
           Random Photo
         </h2>
         <button
