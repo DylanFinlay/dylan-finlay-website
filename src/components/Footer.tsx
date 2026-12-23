@@ -1,5 +1,5 @@
 import AnimatedTile from "@/components/AnimatedTile";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 import Link from "next/link";
 
 export default function Footer() {
@@ -31,13 +31,6 @@ export default function Footer() {
             >
               <Github size={20} />
               GitHub
-            </Link>
-            <Link
-              href="mailto:decfinla@uwaterloo.ca"
-              className="btn-outline inline-flex items-center gap-2"
-            >
-              <Mail size={20} />
-              Email
             </Link>
           </div>
         </AnimatedTile>
