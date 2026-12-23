@@ -1,5 +1,6 @@
 import PhotoGrid from "@/components/photography/PhotoGrid";
 import { getAlbumPhotos, getAlbums, humanizeSlug } from "@/lib/photography";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -13,6 +14,20 @@ type Props = {
 export async function generateStaticParams() {
   const albums = await getAlbums();
   return albums.map((a) => ({ slug: a.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const title = humanizeSlug(slug);
+  const photos = await getAlbumPhotos(slug);
+
+  return {
+    title: `${title} Photos`,
+    description: `${title} photography album by Dylan Finlay (${photos.length} photos).`,
+    alternates: {
+      canonical: `/photography/${slug}`,
+    },
+  };
 }
 
 export default async function AlbumPage({ params }: Props) {

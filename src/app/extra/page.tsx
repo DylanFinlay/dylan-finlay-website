@@ -5,6 +5,16 @@ import GamesSection from "@/components/extra/GamesSection";
 import RandomPhotoWidget from "@/components/extra/RandomPhotoWidget";
 import SpotifyWidget from "@/components/extra/SpotifyWidget";
 import { getAllPhotos } from "@/lib/photography";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Extra",
+  description:
+    "Interactive maps, mini-games, blog posts, music, favourite albums, and random explorations on Dylan Finlay's personal website.",
+  alternates: {
+    canonical: "/extra",
+  },
+};
 
 /**
  * The Extra hub page.

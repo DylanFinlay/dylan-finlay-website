@@ -1,5 +1,15 @@
 import { getAlbums } from "@/lib/photography";
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Photography",
+  description:
+    "Travel and adventure photography albums by Dylan Finlay, featuring Europe, Iceland, the Alps, and disposable film collections.",
+  alternates: {
+    canonical: "/photography",
+  },
+};
 
 export default async function PhotographyPage() {
   const albums = await getAlbums();

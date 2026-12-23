@@ -1,6 +1,7 @@
 import { getAllPosts, getContentPath } from "@/lib/mdx";
 import fs from "fs";
 import matter from "gray-matter";
+import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import Image from "next/image";
 
@@ -17,6 +18,32 @@ export async function generateStaticParams() {
   return posts.map((post) => ({
     slug: post.slug,
   }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const filePath = getContentPath("blog", `${slug}.mdx`);
+  const source = fs.readFileSync(filePath, "utf8");
+  const { data } = matter(source);
+
+  return {
+    title: data.title ?? "Blog Post",
+    description:
+      data.summary ?? `Blog post by Dylan Finlay: ${data.title ?? slug}.`,
+    alternates: {
+      canonical: `/blog/${slug}`,
+    },
+    openGraph: data.cover
+      ? {
+          type: "article",
+          images: [{ url: data.cover, alt: data.title ?? "Blog cover" }],
+        }
+      : { type: "article" },
+  };
 }
 
 export default async function BlogPost({

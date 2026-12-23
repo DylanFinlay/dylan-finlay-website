@@ -1,4 +1,5 @@
 import { getExtraGame, getExtraGames } from "@/lib/extra";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -14,6 +15,20 @@ export async function generateStaticParams() {
   return getExtraGames()
     .filter((g) => Boolean(g.component))
     .map((g) => ({ slug: g.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const game = getExtraGame(slug);
+  if (!game) return {};
+
+  return {
+    title: game.title,
+    description: game.description,
+    alternates: {
+      canonical: `/extra/${slug}`,
+    },
+  };
 }
 
 export default async function GamePage({ params }: Props) {

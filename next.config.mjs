@@ -12,6 +12,7 @@ const nextConfig = {
     "/photography": ["./public/assets/photography/**/*"],
     "/photography/[slug]": ["./public/assets/photography/**/*"],
     "/extra": ["./public/assets/photography/**/*"],
+    "/sitemap.xml": ["./public/assets/photography/**/*"],
   },
 };
 

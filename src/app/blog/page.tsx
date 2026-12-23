@@ -1,5 +1,15 @@
 import BlogCard from "@/components/BlogCard";
 import { getAllPosts } from "@/lib/mdx";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Blog",
+  description:
+    "Blog posts and thoughts written by Dylan Finlay on projects, travel, and miscellaneous topics.",
+  alternates: {
+    canonical: "/blog",
+  },
+};
 
 interface Post {
   slug: string;

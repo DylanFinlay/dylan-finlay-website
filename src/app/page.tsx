@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function Home() {
   return (
@@ -22,7 +29,7 @@ export default function Home() {
 
         {/* Hero Text */}
         <div className="flex-1">
-          <h1 className="mb-6">Hey, I&apos;m Dylan.</h1>
+          <h1 className="mb-6">Hey, I&apos;m Dylan Finlay.</h1>
           <p className="mb-4 text-lg leading-relaxed">
             Welcome to my personal website. I&apos;m a 4th Year Mechatronics
             Engineering student at the University of Waterloo, passionate about
