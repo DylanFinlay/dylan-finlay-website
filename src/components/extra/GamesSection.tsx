@@ -1,6 +1,6 @@
 import AnimatedTile from "@/components/AnimatedTile";
 import { getExtraGames } from "@/lib/extra";
-import { ArrowRight, BookOpen, Gamepad2, Map } from "lucide-react";
+import { ArrowRight, BookOpen, Gamepad2, Map, Tag } from "lucide-react";
 import Link from "next/link";
 
 /**
@@ -35,6 +35,8 @@ export default function GamesSection() {
                   <Map size={22} className="text-ob-2 mt-0.5 shrink-0" />
                 ) : game.icon === "book" ? (
                   <BookOpen size={22} className="text-ob-2 mt-0.5 shrink-0" />
+                ) : game.icon === "tag" ? (
+                  <Tag size={22} className="text-ob-2 mt-0.5 shrink-0" />
                 ) : (
                   <Gamepad2 size={22} className="text-ob-2 mt-0.5 shrink-0" />
                 )}

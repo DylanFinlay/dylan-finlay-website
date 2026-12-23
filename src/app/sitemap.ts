@@ -60,7 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const extraRoutes: MetadataRoute.Sitemap = getExtraGames()
-    .filter((item) => Boolean(item.component))
+    .filter((item) => Boolean(item.component) && !item.noIndex)
     .map((item) => ({
       url: `${SITE_URL}/extra/${item.slug}`,
       lastModified: now,
