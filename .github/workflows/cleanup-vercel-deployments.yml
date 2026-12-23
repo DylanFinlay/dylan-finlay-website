@@ -1,0 +1,106 @@
+name: Cleanup Old Vercel Deployments
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+concurrency:
+  group: cleanup-vercel-deployments
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete old Vercel deployments
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_PROJECT_ID: prj_9d5ng0dLEMvvy84U8UAI1d5PnSoh
+          VERCEL_TEAM_ID: team_GbLBNVrftMcdyOO3Piz30gMz
+        run: |
+          node <<'EOF'
+          const token = process.env.VERCEL_TOKEN;
+          const projectId = process.env.VERCEL_PROJECT_ID;
+          const teamId = process.env.VERCEL_TEAM_ID;
+
+          if (!token) {
+            console.error(
+              "Missing VERCEL_TOKEN secret. Add a Vercel Access Token as a GitHub Actions repository secret named VERCEL_TOKEN."
+            );
+            process.exit(1);
+          }
+
+          const headers = {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          };
+
+          async function api(path, options = {}) {
+            const url = `https://api.vercel.com${path}`;
+            const res = await fetch(url, { ...options, headers });
+            const text = await res.text();
+            let data;
+            try {
+              data = text ? JSON.parse(text) : {};
+            } catch {
+              data = { raw: text };
+            }
+            if (!res.ok) {
+              throw new Error(`Vercel API ${options.method || "GET"} ${path} failed (${res.status}): ${JSON.stringify(data)}`);
+            }
+            return data;
+          }
+
+          async function main() {
+            const project = await api(`/v9/projects/${projectId}?teamId=${teamId}`);
+            const activeProdId = project?.targets?.production?.id || null;
+
+            const list = await api(
+              `/v6/deployments?projectId=${projectId}&teamId=${teamId}&limit=100`
+            );
+            const deployments = list.deployments || [];
+
+            console.log(`Found ${deployments.length} total deployment(s).`);
+
+            const newestReadyProd = deployments.find(
+              (d) => d.target === "production" && d.state === "READY"
+            );
+
+            const keepIds = new Set();
+            if (activeProdId) keepIds.add(activeProdId);
+            if (newestReadyProd?.uid) keepIds.add(newestReadyProd.uid);
+
+            if (keepIds.size === 0) {
+              console.log("No active READY production deployment found. Skipping cleanup for safety.");
+              return;
+            }
+
+            const inProgressStates = new Set(["BUILDING", "INITIALIZING", "QUEUED"]);
+            const toDelete = deployments.filter(
+              (d) => !keepIds.has(d.uid) && !inProgressStates.has(d.state)
+            );
+
+            console.log(`Keeping deployment ID(s): ${[...keepIds].join(", ")}`);
+            console.log(`Deleting ${toDelete.length} older deployment(s)...`);
+
+            let deleted = 0;
+            for (const dep of toDelete) {
+              console.log(`Deleting ${dep.uid} (${dep.target || "preview"}, ${dep.state}, ${dep.url})`);
+              await api(`/v13/deployments/${dep.uid}?teamId=${teamId}`, {
+                method: "DELETE",
+              });
+              deleted++;
+            }
+
+            console.log(`Cleanup complete. Deleted ${deleted} deployment(s).`);
+          }
+
+          main().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF
