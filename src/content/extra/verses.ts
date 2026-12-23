@@ -95,12 +95,12 @@ export const VERSES: Verse[] = [
   },
   {
     reference: "Psalm 121:1-2",
-    text: "I lift up my eyes to the hills— from where will my help come? My help comes from the Lord, who made heaven and earth.",
+    text: "I lift up my eyes to the hills; from where will my help come? My help comes from the Lord, who made heaven and earth.",
     translation: "NRSV-CE",
   },
   {
     reference: "Ephesians 2:8-9",
-    text: "For by grace you have been saved through faith, and this is not your own doing; it is the gift of God— not the result of works, so that no one may boast.",
+    text: "For by grace you have been saved through faith, and this is not your own doing; it is the gift of God, not the result of works, so that no one may boast.",
     translation: "NRSV-CE",
   },
   {
@@ -120,7 +120,7 @@ export const VERSES: Verse[] = [
   },
   {
     reference: "Romans 12:2",
-    text: "Do not be conformed to this world, but be transformed by the renewing of your minds, so that you may discern what is the will of God— what is good and acceptable and perfect.",
+    text: "Do not be conformed to this world, but be transformed by the renewing of your minds, so that you may discern what is the will of God: what is good and acceptable and perfect.",
     translation: "NRSV-CE",
   },
   {

@@ -165,8 +165,8 @@ export async function GET() {
       return NextResponse.json({
         isPlaying: false,
         title: "Nothing played recently",
-        artist: "—",
-        album: "—",
+        artist: "-",
+        album: "-",
         albumArt: "/assets/extra/placeholder-album.svg",
         trackUrl: "https://www.spotify.com/",
       });
@@ -182,7 +182,7 @@ export async function GET() {
         isPlaying: false,
         title: "Couldn't load",
         artist: "Try again later",
-        album: "—",
+        album: "-",
         albumArt: "/assets/extra/placeholder-album.svg",
         trackUrl: "https://www.spotify.com/",
       },

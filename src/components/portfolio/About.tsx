@@ -20,7 +20,7 @@ export default function PortfolioAbout() {
               About Me
             </h2>
             <p className="text-lg leading-relaxed">
-              Hi, I&apos;m Dylan—a Mechatronics Engineering student at the
+              Hi, I&apos;m Dylan, a Mechatronics Engineering student at the
               University of Waterloo. I&apos;m passionate about building
               autonomous systems, robotics, and pushing the boundaries of what
               technology can do.

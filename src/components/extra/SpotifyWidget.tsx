@@ -96,7 +96,7 @@ export default function SpotifyWidget() {
               {data.title}
             </p>
             <p className="text-slate-700">{data.artist}</p>
-            {data.album !== "—" && (
+            {data.album !== "-" && (
               <p className="text-sm text-slate-500">{data.album}</p>
             )}
           </div>
